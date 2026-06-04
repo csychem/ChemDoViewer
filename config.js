@@ -1,0 +1,5 @@
+const CONFIG = {
+    PAGE_SIZE: 500, 
+    STRUCT_WIDTH: 150,
+    STRUCT_HEIGHT: 120
+};

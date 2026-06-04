@@ -1,0 +1,78 @@
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>ChemDo Viewer</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/openchemlib@8.7.2/dist/openchemlib-full.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+    <script src="config.js"></script>
+    <script src="state.js"></script>
+    <script src="chem.js"></script>
+	<script src="zoom.js"></script>
+    <script src="file.js"></script>
+    <script src="table.js"></script>
+    <script src="dialog.js"></script>
+    <script src="convert.js"></script>
+	<script src="structurefrom.js"></script>	
+    <script src="property.js"></script>
+    <script src="canonical.js"></script>
+	<script src="edit.js"></script>
+    <script src="search.js"></script>
+	<script src="sort.js"></script>
+</head>
+
+<div id="footerInfo">
+    ChemDo Viewer V1 | Powered by OpenChemLib 8.7.2 | © 2026 CSYChem | support@csychem.com
+</div>
+
+<body>
+
+    <h1>ChemDo Viewer V1</h1>
+
+	<div class="file-open-area">
+		<input type="file"
+			   id="fileInput"
+			   accept=".txt,.smi,.csv,.sdf,.xlsx"
+			   hidden>
+
+		<button type="button" id="openFileBtn">Open File</button>
+
+		<span id="fileNameText">No file selected</span>
+	</div>
+
+    <div id="status">Select file</div>
+
+    <div id="moleculeList"></div>
+
+	<script>
+		document.addEventListener("DOMContentLoaded", function () {
+			initFileInput();
+
+			const openFileBtn = document.getElementById("openFileBtn");
+			const fileInput = document.getElementById("fileInput");
+			const fileNameText = document.getElementById("fileNameText");
+
+			openFileBtn.onclick = function () {
+				fileInput.click();
+			};
+
+			fileInput.addEventListener("change", function () {
+				if (fileInput.files.length > 0) {
+					fileNameText.innerText = fileInput.files[0].name;
+				} else {
+					fileNameText.innerText = "No file selected";
+				}
+			});
+		});
+	</script>
+
+</body>
+
+</html>
